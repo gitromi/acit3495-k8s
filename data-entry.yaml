@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-entry
+  namespace: acit3495
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: data-entry
+  template:
+    metadata:
+      labels:
+        app: data-entry
+    spec:
+      containers:
+        - name: data-entry
+          image: khumba23/data-entry
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              cpu: 200m
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: data-entry
+  namespace: acit3495
+spec:
+  type: LoadBalancer
+  selector:
+    app: data-entry
+  ports:
+    - port: 3000
+      targetPort: 3000

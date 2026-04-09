@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: show-results
+  namespace: acit3495
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: show-results
+  template:
+    metadata:
+      labels:
+        app: show-results
+    spec:
+      containers:
+        - name: show-results
+          image: khumba23/show-results
+          ports:
+            - containerPort: 3001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: show-results
+  namespace: acit3495
+spec:
+  type: LoadBalancer
+  selector:
+    app: show-results
+  ports:
+    - port: 3001
+      targetPort: 3001
